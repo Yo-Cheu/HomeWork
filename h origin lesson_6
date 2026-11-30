@@ -1,0 +1,12 @@
+[33m0d1bf15[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mlesson_6[m[33m, [m[1;31morigin/lesson_6[m[33m)[m Add lesson 6 homework
+ src/main/java/com.hstn/Animal.java       | 28 [31m----------------[m
+ src/main/java/com.hstn/Bowl.java         | 39 [31m----------------------[m
+ src/main/java/com.hstn/Cat.java          | 55 [31m--------------------------------[m
+ src/main/java/com.hstn/Circle.java       | 32 [31m-------------------[m
+ src/main/java/com.hstn/Dog.java          | 38 [31m----------------------[m
+ src/main/java/com.hstn/GeometryMain.java | 37 [31m---------------------[m
+ src/main/java/com.hstn/Main.java         | 51 [31m-----------------------------[m
+ src/main/java/com.hstn/Rectangle.java    | 35 [31m--------------------[m
+ src/main/java/com.hstn/Shape.java        | 19 [31m-----------[m
+ src/main/java/com.hstn/Triangle.java     | 39 [31m----------------------[m
+ 10 files changed, 373 deletions(-)
