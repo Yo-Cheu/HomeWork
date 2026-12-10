@@ -1,71 +1,116 @@
 package com.hstn;
 
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+import java.util.List;
+
+
 public class Main {
 
     public static void main(String[] args) {
 
-        String[][] array = {
-                {"1", "2", "3", "4"},
-                {"5", "6", "7", "8"},
-                {"9", "10", "11", "12"},
-                {"13", "14", "15", "16"}
-        };
+        WebDriver chrome = new ChromeDriver();
+        WebDriverWait wait = new WebDriverWait(chrome, Duration.ofSeconds(5));
+        chrome.manage().window().maximize();
 
+        // 1 задание
         try {
-            int sum = sumArray(array);
+            chrome.get("https://www.mts.by/");
 
-            System.out.println("Сумма элементов массива: " + sum);
+            chrome.findElement(By.id("cookie-agree")).click();
 
-        } catch (MyArraySizeException e) {
-            System.out.println("Ошибка размера массива: " + e.getMessage());
+            WebElement block = chrome.findElement(By.cssSelector(
+                    "#pay-section > div > div > div.col-12.col-xl-8 > section > div > h2"
+            ));
 
-        } catch (MyArrayDataException e) {
-            System.out.println("Ошибка данных массива: " + e.getMessage());
-        }
+            String actualText = block.getText();
 
-        System.out.println("\nПроверка ArrayIndexOutOfBoundsException:");
+            String expectedText = "ОНЛАЙН ПОПОЛНЕНИЕ\n" +
+                    "БЕЗ КОМИССИИ";
 
-        try {
-            System.out.println(array[5][0]);
-
-        } catch (ArrayIndexOutOfBoundsException e) {
-            System.out.println("Ошибка: выход за границы массива!");
-        }
-    }
-
-
-    public static int sumArray(String[][] array) {
-
-        if (array.length != 4) {
-            throw new MyArraySizeException(
-                    "Массив должен иметь 4 строки!"
-            );
-        }
-
-        int sum = 0;
-
-        for (int i = 0; i < array.length; i++) {
-
-            if (array[i].length != 4) {
-                throw new MyArraySizeException(
-                        "Массив должен иметь 4 столбца!"
+            if (!actualText.equals(expectedText)) {
+                throw new AssertionError(
+                        "Текст блока не совпадает. Ожидалось: "
+                                + expectedText + ", получено: " + actualText
                 );
             }
 
-            for (int j = 0; j < array[i].length; j++) {
+            System.out.println("Название блока совпадает!");
 
-                try {
-                    sum += Integer.parseInt(array[i][j]);
+            // 2 задание
+            String[] expectedLogos = {
+                    "Visa",
+                    "MasterCard",
+                    "Белкарт",
+                    "КРОК"
+            };
 
-                } catch (NumberFormatException e) {
-                    throw new MyArrayDataException(
-                            "Неверные данные в ячейке [" +
-                                    i + "][" + j + "]: " + array[i][j]
-                    );
+            for (String name : expectedLogos) {
+                List<WebElement> logo = chrome.findElements(
+                        By.cssSelector("#pay-section img[alt='" + name + "']")
+                );
+
+                if (logo.isEmpty() || !logo.get(0).isDisplayed()) {
+                    throw new AssertionError("Логотип отсутствует: " + name);
                 }
-            }
-        }
 
-        return sum;
+                System.out.println("Логотип найден: " + name);
+            }
+
+            // 4 задание
+            WebElement phoneField = chrome.findElement(By.id("connection-phone"));
+
+            phoneField.clear();
+            phoneField.sendKeys("297777777");
+            WebElement sumField = wait.until(
+                    ExpectedConditions.visibilityOfElementLocated(By.id("connection-sum")));
+
+            sumField.clear();
+            sumField.sendKeys("10");
+
+            WebElement cardButton = wait.until(
+                    ExpectedConditions.elementToBeClickable(By.cssSelector("button[data-method='card']")));
+
+            cardButton.click();
+
+            System.out.println("Кнопка Продолжить работает!");
+
+            // 3 задание
+            WebElement link = chrome.findElement(
+                    By.linkText("Подробнее о сервисе")
+            );
+
+            if (!link.isDisplayed()) {
+                throw new AssertionError("Ссылка не отображается");
+            }
+
+            if (!link.getText().equals("Подробнее о сервисе")) {
+                throw new AssertionError("Неверный текст ссылки");
+            }
+
+            System.out.println("Ссылка найдена и отображается");
+
+            String expectedUrl =
+                    "https://www.mts.by/help/poryadok-oplaty-i-bezopasnost-internet-platezhey/";
+
+            String actualUrl = link.getAttribute("href");
+
+            if (!actualUrl.equals(expectedUrl)) {
+                throw new AssertionError(
+                        "Неверный адрес ссылки: " + actualUrl
+                );
+            }
+            link.click();
+            System.out.println("Переход по ссылке работает!");
+
+        } finally {
+            chrome.quit();
+        }
     }
 }
