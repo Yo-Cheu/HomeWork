@@ -1,86 +1,40 @@
 package com.hstn.exercise1;
 
-import java.util.*;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        Set<Student> students = new LinkedHashSet<>();
+        Set<Student> students = new HashSet<>();
 
         students.add(new Student(
-                "Vladislav", "QA-56", 1,
-                Map.of("Java", 5, "SQL", 4, "Testing", 5)
+                "Александр", "Группа 1", 1,
+                Arrays.asList(4, 5, 3, 4)
         ));
 
         students.add(new Student(
-                "Kostya", "QA-56", 1,
-                Map.of("Java", 2, "SQL", 3, "Testing", 2)
+                "Иван", "Группа 1", 1,
+                Arrays.asList(2, 2, 3, 2)
         ));
 
         students.add(new Student(
-                "Masha", "QA-56", 2,
-                Map.of("Java", 4, "SQL", 4, "Testing", 5)
+                "Мария", "Группа 2", 2,
+                Arrays.asList(5, 5, 4, 5)
         ));
 
         students.add(new Student(
-                "Liza", "QA-56", 2,
-                Map.of("Java", 2, "SQL", 2, "Testing", 3)
+                "Елена", "Группа 2", 2,
+                Arrays.asList(3, 3, 3, 3)
         ));
 
-        students.add(new Student(
-                "Petr", "QA-56", 3,
-                Map.of("Java", 5, "SQL", 5, "Testing", 4)
-        ));
+        StudentService.removeStudents(students);
 
+        StudentService.transferStudents(students);
 
-        removeStudents(students);
-
-        promoteStudents(students);
-
-        System.out.println("\nПосле перевода на следующий курс:");
-        printAllStudents(students);
-
-        // Выбор студентов какого курса вывести на экран
-        System.out.println("\nСтуденты второго курса:");
-        printStudents(students, 2);
-    }
-
-    public static void removeStudents(Set<Student> students) {
-
-        students.removeIf(student -> student.getAverageGrade() < 3);
-    }
-
-    public static void promoteStudents(Set<Student> students) {
-
-        for (Student student : students) {
-
-            if (student.getAverageGrade() >= 3) {
-                student.setCourse(student.getCourse() + 1);
-            }
-        }
-    }
-
-    public static void printStudents(Set<Student> students, int course) {
-
-        for (Student student : students) {
-
-            if (student.getCourse() == course) {
-                System.out.println(student.getName());
-            }
-        }
-    }
-
-    public static void printAllStudents(Set<Student> students) {
-
-        for (Student student : students) {
-
-            System.out.println(
-                    "Имя: " + student.getName() +
-                            ", группа: " + student.getGroup() +
-                            ", курс: " + student.getCourse() +
-                            ", средний балл: " + student.getAverageGrade()
-            );
-        }
+        System.out.println("Студенты второго курса:");
+        StudentService.printStudents(students, 2);
     }
 }

@@ -1,15 +1,14 @@
 package com.hstn.exercise1;
 
-import java.util.Map;
+import java.util.List;
 
 public class Student {
-
     private String name;
     private String group;
     private int course;
-    private Map<String, Integer> grades;
+    private List<Integer> grades;
 
-    public Student(String name, String group, int course, Map<String, Integer> grades) {
+    public Student(String name, String group, int course, List<Integer> grades) {
         this.name = name;
         this.group = group;
         this.course = course;
@@ -20,30 +19,25 @@ public class Student {
         return name;
     }
 
-    public String getGroup() {
-        return group;
-    }
-
     public int getCourse() {
         return course;
     }
 
-    public void setCourse(int course) {
-        this.course = course;
-    }
-
     public double getAverageGrade() {
-
         if (grades.isEmpty()) {
             return 0;
         }
 
         int sum = 0;
 
-        for (int grade : grades.values()) {
+        for (int grade : grades) {
             sum += grade;
         }
 
         return (double) sum / grades.size();
+    }
+
+    public void nextCourse() {
+        course++;
     }
 }
