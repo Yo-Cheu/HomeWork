@@ -1,6 +1,6 @@
 package com.hstn;
 
-public class Main {
+public class ArrayTask {
 
     public static void main(String[] args) {
 
