@@ -1,7 +1,7 @@
 
 package com.hstn;
 
-public class Main {
+public class ParkTask  {
 
     public static void main(String[] args) {
 
